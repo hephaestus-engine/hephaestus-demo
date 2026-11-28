@@ -77,7 +77,7 @@ a way out to it or to a mirror.
 
 | Path | What it is |
 |---|---|
-| `.agent/` | The rules pack the engine reads: the manifest; the working rules and the scoring rubric (`rules/`, handed to every run); the review rules (`review/rules.md`, the reviewer's); the report template; and one module. |
+| `.agent/` | The rules pack the engine reads: the manifest; the working rules and the scoring rubric (`rules/`, handed to every run); the review rules (`review/rules.md`, the reviewer's); the report template and the supervision policy (`templates/`); and one module. |
 | `demo/issues/NN-slug.md` | The demo issues, as files: a title and labels in front matter, a body written to the engine's issue standard. |
 | `demo/issues/later/` | An issue kept for a possible later demo; not filed by default, and no recording of it is planned. |
 | `scripts/seed.py` | Files the demo issues on a forge. Standard library only. |
@@ -98,6 +98,16 @@ The pack holds the demo to what a real project would use:
 - **Landing:** manual dispatch (a person releases each issue by adding the
   `agent:go` label), and every change lands as a pull request a person merges
   (`dispatch.land: pr`, `dispatch.land_pr_label: null`).
+- **Rulings:** the supervisor answers a question a run parks, and rules on a
+  change the review refused twice, under the written policy in
+  `.agent/templates/supervision.md` (`supervision.decisions: on`). The policy
+  reserves nothing for the owner and ends every ruling in a release or a
+  close. A ruling lands nothing: a released issue is built, reviewed and
+  opened as a pull request like any other. That policy is written for a
+  project with nothing to lose; a real project names in the same file what
+  only its owner decides. The working rules tell a run to stop and ask when
+  an issue asks for something they forbid, which is the question the
+  supervisor then answers.
 
 The demos:
 

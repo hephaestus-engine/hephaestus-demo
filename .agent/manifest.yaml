@@ -60,6 +60,13 @@ dispatch:
   # A person merges each demo's pull request; nothing asks the engine to.
   land_pr_label: null
 
+# The supervisor answers a question a run parks, and rules on a change the
+# review refused twice, under the written policy in templates/supervision.md.
+# It lands nothing: `prs` stays off, and every change is still a pull request
+# a person merges.
+supervision:
+  decisions: on
+
 limits:
   max_output_tokens_per_window: null
   budget_window_h: 5

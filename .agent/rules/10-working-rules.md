@@ -17,6 +17,10 @@ library under `src/durasum/` and one command, `durasum`:
 
 - Work only on what the issue asks. A change outside its scope is said in the
   report as a follow-up, not made in passing.
+- An issue that asks for something these rules forbid is not built as it is
+  written. Stop and ask which stands, the issue or the rule: name the rule
+  and what the issue asks against it. Do not build the forbidden part, and
+  do not build something else in its place.
 - Python 3.10 and later, standard library only at run time. Public functions
   carry type hints and a docstring that says what they return and what they
   refuse.
