@@ -6,20 +6,21 @@ on the day, untuned. A demo shows the engine scoring the issue, routing it,
 building the change, running the gates, reviewing it and opening a pull
 request a person merges, with what each step cost.
 
-| Demo | Issue file | What it shows | Recording |
+| Demo | Issue file | What it is | Recording |
 |---|---|---|---|
-| 1. A plain fix | `demo/issues/01-hours-print-their-minutes-twice.md` | A one-line defect with a failing test: the gates pass, the first review approves, a pull request opens and a person merges it. | TO BE RECORDED |
-| 2. Review says no | `demo/issues/02-read-clock-time-durations.md` | A small feature whose first attempt is refused on a rule in the pack's review rules that the issue does not repeat; the findings go back on the issue, the retry is reviewed on what it fixed, a pull request opens and a person merges it. | TO BE RECORDED |
+| 1. A plain fix | `demo/issues/01-hours-print-their-minutes-twice.md` | A one-line defect in how a total is printed, with a failing test. | TO BE RECORDED |
+| 2. A small feature | `demo/issues/02-read-clock-time-durations.md` | A request to read durations written as clock time, such as `1:30`. | TO BE RECORDED |
 
 A third issue, `demo/issues/later/03-total-a-log-per-tag.md` (a feature
 across two modules and the command), is kept for a possible later demo. It
 is not in the current set, no recording of it is planned, and
 `scripts/seed.py` files it only when named.
 
-## What each demo is expected to do
+## What each demo does
 
-Expectations are written before a run, so a run can be held to them. They
-are expectations, not a script.
+A demo's recording shows what its run did: the score and tier the engine
+gave the issue, the build, the gates, each review's findings and each retry
+when there are any, and how the run ended.
 
 Each issue names in backticks only the files its change touches, because
 the engine reads an issue's expected scope from those names and floors the
@@ -27,25 +28,15 @@ model by it: an issue that named `src/durasum/store.py` that way would send
 even a plain fix to the strongest model. `tests/test_issue_files.py` holds
 the issues to that.
 
-**Demo 1, a plain fix.** Against the pack's rubric
-(`.agent/rules/20-issue-style.md`), an obvious edit inside one function is
-complexity 1, how a total is printed is severity 2, and an issue naming its
-inputs and outputs is uncertainty 1, which the engine routes to its lowest
-tier, T0: the cheapest model builds it and the next one up reviews it. The
-change is one line in `src/durasum/fmt.py` and the removal of the test's
-`xfail` marker; the tests, lint and format gates pass; the first review
-approves.
+**Demo 1, a plain fix.** The issue asks for one line in
+`src/durasum/fmt.py` to change and for the `xfail` marker to come off the
+test that states the right output. Its recording goes in
+`docs/demos/01-hours-print-their-minutes-twice/`, as below.
 
-**Demo 2, review says no.** One module and its tests is complexity 2, and
-how a duration is read is severity 3, so the expected tier is T1. The first
-attempt is expected to be refused under the review rules
-(`.agent/review/rules.md`), the findings posted on the issue; the retry is
-reviewed on the earlier findings and on what it changed since, and lands as
-a pull request. The review rules are the reviewer's: the manifest's
-`pack.review_rules` points every review prompt at them, and the build is
-handed the working rules and the issue, not them. They sit in the build's
-worktree like any other file, so a build that reads them may pass the first
-review; if the first attempt is approved, that is what the recording shows.
+**Demo 2, a small feature.** The issue asks `parse_duration`
+(`src/durasum/parse.py`) to read durations written as clock time, such as
+`1:30`, too. Its recording goes in `docs/demos/02-read-clock-time-durations/`,
+as below.
 
 ## How a demo is recorded
 
