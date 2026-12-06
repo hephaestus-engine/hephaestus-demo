@@ -117,12 +117,16 @@ The demos:
    and is marked `xfail` so the default branch stays green; the fix removes
    the marker, and `xfail_strict` fails the suite if a fix forgets to.
    Recorded in
-   [docs/demos/01-hours-print-their-minutes-twice/](docs/demos/01-hours-print-their-minutes-twice/README.md).
+   [docs/demos/01-hours-print-their-minutes-twice/](docs/demos/01-hours-print-their-minutes-twice/README.md),
+   and on GitLab in
+   [docs/demos/01-hours-print-their-minutes-twice-gitlab/](docs/demos/01-hours-print-their-minutes-twice-gitlab/README.md).
 2. **A small feature** (`demo/issues/02-read-clock-time-durations.md`). A
    request to read durations written as clock time, such as `1:30`. Its
    recording shows the review's findings and the retry, when there are any.
    Recorded in
-   [docs/demos/02-read-clock-time-durations/](docs/demos/02-read-clock-time-durations/README.md).
+   [docs/demos/02-read-clock-time-durations/](docs/demos/02-read-clock-time-durations/README.md),
+   and on GitLab in
+   [docs/demos/02-read-clock-time-durations-gitlab/](docs/demos/02-read-clock-time-durations-gitlab/README.md).
 
 A third issue, a moderate feature (`demo/issues/later/03-total-a-log-per-tag.md`),
 is kept for a possible later demo. It is not in the current set.

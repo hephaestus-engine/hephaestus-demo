@@ -8,8 +8,8 @@ request a person merges, with what each step cost.
 
 | Demo | Issue file | What it is | Recording |
 |---|---|---|---|
-| 1. A plain fix | `demo/issues/01-hours-print-their-minutes-twice.md` | A one-line defect in how a total is printed, with a failing test. | [`01-hours-print-their-minutes-twice/`](01-hours-print-their-minutes-twice/README.md): 2026-12-03, on Kubernetes, every job on Copilot |
-| 2. A small feature | `demo/issues/02-read-clock-time-durations.md` | A request to read durations written as clock time, such as `1:30`. | [`02-read-clock-time-durations/`](02-read-clock-time-durations/README.md): 2026-12-03, on Kubernetes, every job on Copilot |
+| 1. A plain fix | `demo/issues/01-hours-print-their-minutes-twice.md` | A one-line defect in how a total is printed, with a failing test. | [`01-hours-print-their-minutes-twice/`](01-hours-print-their-minutes-twice/README.md): 2026-12-03, on Kubernetes, every job on Copilot; [`01-hours-print-their-minutes-twice-gitlab/`](01-hours-print-their-minutes-twice-gitlab/README.md): 2026-12-05, on Kubernetes against self-managed GitLab CE, every job on Copilot |
+| 2. A small feature | `demo/issues/02-read-clock-time-durations.md` | A request to read durations written as clock time, such as `1:30`. | [`02-read-clock-time-durations/`](02-read-clock-time-durations/README.md): 2026-12-03, on Kubernetes, every job on Copilot; [`02-read-clock-time-durations-gitlab/`](02-read-clock-time-durations-gitlab/README.md): 2026-12-05, on Kubernetes against self-managed GitLab CE, every job on Copilot |
 
 A third issue, `demo/issues/later/03-total-a-log-per-tag.md` (a feature
 across two modules and the command), is kept for a possible later demo. It
@@ -32,13 +32,17 @@ the issues to that.
 `src/durasum/fmt.py` to change and for the `xfail` marker to come off the
 test that states the right output. Its recording is in
 [`docs/demos/01-hours-print-their-minutes-twice/`](01-hours-print-their-minutes-twice/README.md),
-in the layout below.
+and its recording on GitLab in
+[`docs/demos/01-hours-print-their-minutes-twice-gitlab/`](01-hours-print-their-minutes-twice-gitlab/README.md),
+each in the layout below.
 
 **Demo 2, a small feature.** The issue asks `parse_duration`
 (`src/durasum/parse.py`) to read durations written as clock time, such as
 `1:30`, too. Its recording is in
 [`docs/demos/02-read-clock-time-durations/`](02-read-clock-time-durations/README.md),
-in the layout below.
+and its recording on GitLab in
+[`docs/demos/02-read-clock-time-durations-gitlab/`](02-read-clock-time-durations-gitlab/README.md),
+each in the layout below.
 
 ## How a demo is recorded
 
